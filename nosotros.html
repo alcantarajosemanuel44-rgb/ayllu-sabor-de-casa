@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestra historia | AYLLU SABOR</title>
+
+    <meta name="description" content="Conoce la historia de AYLLU SABOR, un negocio familiar que comenzó desde abajo, con esfuerzo, fe y el cariño de una madre y su hijo.">
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+
+    <script src="js/chatbot-global.js" defer></script>
+
+    <style>
+        :root {
+            --ayllu-black: #171411;
+            --ayllu-dark: #211B14;
+            --ayllu-card: #28231B;
+            --ayllu-gold: #C99A45;
+            --ayllu-gold-light: #F5DFB8;
+            --ayllu-cream: #F7F5F0;
+            --ayllu-white: #FFFFFF;
+            --ayllu-text: #62594E;
+            --ayllu-muted: #D0C7B9;
+        }
+
+        /* PORTADA */
+        .about-hero {
+            padding: 100px 0;
+            text-align: center;
+            color: var(--ayllu-white);
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(23,20,17,.96),
+                    rgba(40,35,27,.94)
+                ),
+                url('img/hero.jpg') center/cover no-repeat;
+            border-bottom: 1px solid rgba(201,154,69,.25);
+        }
+
+        .about-hero h1 {
+            font-size: clamp(38px, 6vw, 62px);
+            margin: 12px 0;
+            font-weight: 800;
+            color: var(--ayllu-white);
+        }
+
+        .about-hero h1 span {
+            color: var(--ayllu-gold-light);
+        }
+
+        .about-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #E5DED2;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* HISTORIA */
+        .about-section {
+            padding: 80px 0;
+            background: var(--ayllu-cream);
+        }
+
+        .about-story {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 45px;
+            align-items: center;
+        }
+
+        .about-story > div,
+        .about-card {
+            min-width: 0;
+        }
+
+        .about-story-image {
+            width: 100%;
+        }
+
+        .about-story h2,
+        .about-block h2 {
+            color: var(--ayllu-dark);
+            font-size: 30px;
+            margin: 12px 0 18px;
+            font-weight: 800;
+        }
+
+        .about-story p,
+        .about-block p {
+            color: var(--ayllu-text);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 14px;
+        }
+
+        .about-story strong,
+        .about-block strong {
+            color: #98702F;
+        }
+
+        /* FOTOGRAFÍA DE LA HISTORIA */
+        .about-story-image {
+            min-height: 380px;
+            border-radius: 16px;
+            background:
+                linear-gradient(
+                    rgba(23,20,17,.08),
+                    rgba(23,20,17,.08)
+                ),
+                url('img/experiencia.jpg') center/cover no-repeat;
+            border: 1px solid rgba(201,154,69,.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,.12);
+            transition: .4s ease;
+        }
+
+        .about-story-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.18);
+        }
+
+        /* MISIÓN, VISIÓN Y VALORES */
+        .about-values {
+            padding: 80px 0;
+            background: var(--ayllu-black);
+            border-top: 1px solid rgba(201,154,69,.2);
+            border-bottom: 1px solid rgba(201,154,69,.2);
+        }
+
+        .about-values .section-title {
+            color: var(--ayllu-gold-light);
+        }
+
+        .about-values .section-subtitle {
+            color: var(--ayllu-gold);
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .about-card {
+            padding: 35px 25px;
+            text-align: center;
+            background: var(--ayllu-card);
+            border: 1px solid rgba(201,154,69,.28);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.2);
+            transition: .35s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--ayllu-gold);
+            box-shadow: 0 15px 35px rgba(201,154,69,.12);
+        }
+
+        .about-card i {
+            display: block;
+            font-size: 34px;
+            color: var(--ayllu-gold);
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            color: var(--ayllu-gold-light);
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .about-card p {
+            color: var(--ayllu-muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* ESENCIA AYLLU */
+        .about-block {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-block h2 {
+            font-size: 32px;
+        }
+
+        .about-block p {
+            font-size: 14px;
+        }
+
+        .about-block strong {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 15px;
+            color: #98702F;
+        }
+
+        /* LLAMADA A LA ACCIÓN */
+        .about-cta {
+            padding: 70px 0;
+            text-align: center;
+            background: var(--ayllu-dark);
+            border-top: 1px solid rgba(201,154,69,.3);
+        }
+
+        .about-cta h2 {
+            color: var(--ayllu-gold-light);
+            font-size: clamp(26px, 4vw, 36px);
+            margin-bottom: 15px;
+        }
+
+        .about-cta p {
+            color: var(--ayllu-muted);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        /* DETALLES GENERALES */
+        .about-section .section-subtitle {
+            color: #98702F;
+        }
+
+        .about-values .section-subtitle,
+        .about-cta .section-subtitle {
+            color: var(--ayllu-gold);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 700px) {
+            .about-hero {
+                padding: 65px 15px;
+            }
+
+            .about-hero p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .about-section {
+                padding: 55px 0;
+            }
+
+            .about-values {
+                padding: 60px 0;
+            }
+
+            .about-story {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .about-story-image {
+                min-height: 260px;
+                background-position: center;
+            }
+
+            .about-cards {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                margin-top: 28px;
+            }
+
+            .about-story h2,
+            .about-block h2 {
+                font-size: 25px;
+            }
+
+            .about-card {
+                padding: 28px 22px;
+            }
+
+            .about-block {
+                padding: 0 5px;
+            }
+
+            .about-block h2 {
+                font-size: 25px;
+                line-height: 1.35;
+            }
+
+            .about-cta {
+                padding: 55px 15px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .about-hero h1 {
+                font-size: 34px;
+            }
+
+            .about-story h2 {
+                font-size: 23px;
+            }
+
+            .about-card {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-story-image,
+            .about-card {
+                transition: none;
+            }
+
+            .about-story-image:hover,
+            .about-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+        <!-- HEADER -->
+    <header class="navbar">
+        <div class="container">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo/logo.png" alt="AYLLU SABOR">
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="menu.html">Nuestra carta</a></li>
+                    <li><a href="promociones.html">Promociones</a></li>
+                    <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button
+                    type="button"
+                    class="cart-button"
+                    onclick="abrirCarrito()"
+                    aria-label="Abrir mi pedido"
+                >
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Mi pedido</span>
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="about-hero">
+        <div class="container">
+
+            <span class="section-subtitle">
+                CONOCE NUESTRA ESENCIA
+            </span>
+
+            <h1>
+                Somos <span>AYLLU SABOR</span>
+            </h1>
+
+            <p>
+                Somos una familia que comenzó desde abajo, con pocos recursos,
+                pero con mucha fe, esfuerzo y amor por la gastronomía.
+                Hoy seguimos creciendo sin olvidar nuestras raíces.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- NUESTRA HISTORIA -->
+    <section class="about-section">
+        <div class="container">
+
+            <div class="about-story">
+
+                <div>
+                    <span class="section-subtitle">
+                        NUESTRA HISTORIA
+                    </span>
+
+                    <h2>
+                        Una familia, un sueño y mucho esfuerzo
+                    </h2>
+
+                    <p>
+                        AYLLU significa familia. ❤️ Somos un negocio familiar
+                        que comenzó desde abajo, con pocos recursos, pero con
+                        muchas ganas, fe y esperanza de salir adelante.
+                    </p>
+
+                    <p>
+                        Nuestros inicios no fueron fáciles. Mi madre y yo
+                        hacíamos todo lo posible para mantener nuestro
+                        restaurante funcionando. Como todo emprendimiento,
+                        atravesamos momentos difíciles, altas y bajas,
+                        pero nunca dejamos de luchar por nuestro sueño.
+                    </p>
+
+                    <p>
+                        Con esfuerzo, dedicación y mucho cariño por lo que
+                        hacemos, seguimos adelante. Gracias también a las
+                        redes sociales, más personas comenzaron a conocer
+                        nuestro emprendimiento, nuestra sazón y todo el
+                        trabajo que había detrás de cada plato.
+                    </p>
+
+                    <p>
+                        Poco a poco fuimos creciendo y hoy nos encontramos
+                        en una etapa mucho mejor. Sin embargo, nunca
+                        olvidamos de dónde venimos ni todo lo que nos
+                        costó llegar hasta aquí.
+                    </p>
+
+                    <p>
+                        Seguimos trabajando con la misma humildad,
+                        esfuerzo y cariño que nos caracteriza, con
+                        muchas ganas de continuar creciendo.
+                    </p>
+
+                    <p>
+                        <strong>
+                            AYLLU no es solamente un restaurante,
+                            es una familia que comparte su historia
+                            a través de cada plato.
+                        </strong>
+                    </p>
+                </div>
+
+                <!-- FOTO DE LA HISTORIA -->
+                <div
+                    class="about-story-image"
+                    role="img"
+                    aria-label="Historia de AYLLU RESTAURANT">
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MISIÓN, VISIÓN Y VALORES -->
+    <section class="about-values">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="section-subtitle">
+                    NUESTRO PROPÓSITO
+                </span>
+
+                <h2 class="section-title">
+                    Lo que nos inspira
+                </h2>
+            </div>
+
+            <div class="about-cards">
+
+                <!-- MISIÓN -->
+                <article class="about-card">
+                    <i class="fa-solid fa-bullseye"></i>
+
+                    <h3>Nuestra misión</h3>
+
+                    <p>
+                        Ofrecer platos deliciosos, preparados con
+                        dedicación y brindar una atención amable,
+                        buscando que cada cliente disfrute su experiencia.
+                    </p>
+                </article>
+
+                <!-- VISIÓN -->
+                <article class="about-card">
+                    <i class="fa-solid fa-mountain-sun"></i>
+
+                    <h3>Nuestra visión</h3>
+
+                    <p>
+                        Crecer como emprendimiento gastronómico,
+                        fortalecer nuestra identidad y convertirnos
+                        en una opción reconocida por nuestros sabores
+                        y atención.
+                    </p>
+                </article>
+
+                <!-- VALORES -->
+                <article class="about-card">
+                    <i class="fa-solid fa-heart"></i>
+
+                    <h3>Nuestros valores</h3>
+
+                    <p>
+                        Compromiso, esfuerzo, humildad, respeto,
+                        responsabilidad y pasión por lo que hacemos.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ESENCIA AYLLU -->
+    <section class="about-section">
+        <div class="container">
+
+            <div class="about-block">
+
+                <span class="section-subtitle">
+                    NUESTRA ESENCIA
+                </span>
+
+                <h2>
+                    AYLLU significa familia ❤️
+                </h2>
+
+                <p>
+                    Detrás de cada plato existe una historia de esfuerzo,
+                    dedicación y amor. Somos un negocio familiar que nació
+                    del trabajo de una madre y su hijo, con el sueño de
+                    salir adelante.
+                </p>
+
+                <p>
+                    Cada cliente que nos visita y cada persona que recomienda
+                    nuestro emprendimiento forma parte de este camino.
+                </p>
+
+                <p>
+                    Seguiremos creciendo con humildad, conservando el cariño
+                    y la sazón que nos representan.
+                </p>
+
+                <strong>
+                    ¡Gracias por ser parte de nuestra familia!
+                </strong>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LLAMADA A LA ACCIÓN -->
+    <section class="about-cta">
+        <div class="container">
+
+            <span class="section-subtitle">
+                EL SABOR DE NUESTRA FAMILIA
+            </span>
+
+            <h2>
+                ¡Conoce el sabor de AYLLU!
+            </h2>
+
+            <p>
+                Explora nuestra carta y encuentra tu próximo plato favorito.
+            </p>
+
+            <a href="menu.html" class="btn btn-primary">
+                <i class="fa-solid fa-utensils"></i>
+                Ver nuestra carta
+            </a>
+
+        </div>
+    </section>
+        <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <img
+                        src="img/logo/logo.png"
+                        alt="AYLLU RESTAURANT"
+                        class="footer-logo"
+                    >
+
+                    <p>
+                        Sabores que unen, momentos que perduran.
+                        Gracias por elegir AYLLU RESTAURANT.
+                    </p>
+
+                    <div class="social-links">
+
+                        <a
+                            href="https://wa.me/51938411599"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="WhatsApp"
+                        >
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/ayllu_sabor_de_casa/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                        >
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a
+                            href="https://www.tiktok.com/@ayllusabor0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="TikTok"
+                        >
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div>
+                    <h3>Enlaces rápidos</h3>
+
+                    <div class="footer-links">
+                        <a href="index.html">Inicio</a>
+                        <a href="menu.html">Nuestra carta</a>
+                        <a href="promociones.html">Promociones</a>
+                        <a href="nosotros.html">Nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Contáctanos</h3>
+
+                    <div class="footer-links">
+
+                        <a href="https://wa.me/51938411599">
+                            938 411 599
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/ayllu_sabor_de_casa/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            @ayllu_sabor_de_casa
+                        </a>
+
+                        <a
+                            href="https://www.tiktok.com/@ayllusabor0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            @ayllusabor0
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 AYLLU RESTAURANT. Todos los derechos reservados.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- CARRITO -->
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <h2>
+                <i class="fa-solid fa-bag-shopping"></i>
+                Mi pedido
+            </h2>
+
+            <button
+                type="button"
+                class="cart-close"
+                onclick="cerrarCarrito()"
+                aria-label="Cerrar carrito"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">S/ 0.00</span>
+            </div>
+
+            <button
+                type="button"
+                class="cart-checkout"
+                onclick="abrirFormularioPedido()"
+            >
+                <i class="fa-brands fa-whatsapp"></i>
+                Continuar pedido
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- FORMULARIO DE PEDIDO -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+
+        <div class="checkout-box">
+
+            <div class="checkout-header">
+
+                <div>
+                    <span>AYLLU RESTAURANT</span>
+                    <h2>Completa tu pedido</h2>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="cerrarFormularioPedido()"
+                    aria-label="Cerrar formulario"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <form
+                id="checkoutForm"
+                onsubmit="enviarPedidoCliente(event)"
+            >
+
+                <label for="clienteNombre">
+                    Nombre completo
+                </label>
+
+                <input
+                    type="text"
+                    id="clienteNombre"
+                    placeholder="Escribe tu nombre"
+                    required
+                >
+
+                <label for="clienteCelular">
+                    Número de celular
+                </label>
+
+                <input
+                    type="tel"
+                    id="clienteCelular"
+                    placeholder="Ejemplo: 987654321"
+                    pattern="[0-9]{9}"
+                    maxlength="9"
+                    required
+                >
+
+                <label for="tipoPedido">
+                    Tipo de pedido
+                </label>
+
+                <select id="tipoPedido" required>
+                    <option value="delivery">Delivery</option>
+                    <option value="recojo">Recojo en restaurante</option>
+                </select>
+
+                <div id="datosDelivery">
+
+                    <label for="clienteDireccion">
+                        Dirección de entrega
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clienteDireccion"
+                        placeholder="Tu dirección"
+                    >
+
+                    <label for="clienteReferencia">
+                        Referencia
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clienteReferencia"
+                        placeholder="Ejemplo: cerca al parque"
+                    >
+
+                </div>
+
+                <label for="clienteIndicaciones">
+                    Indicaciones adicionales (opcional)
+                </label>
+
+                <textarea
+                    id="clienteIndicaciones"
+                    rows="3"
+                    placeholder="Alguna indicación para tu pedido..."
+                ></textarea>
+
+                <div class="checkout-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Tu pedido será enviado por WhatsApp para coordinar
+                    la confirmación y la entrega.
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="checkout-submit"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Enviar pedido por WhatsApp
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a
+        href="https://wa.me/51938411599"
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

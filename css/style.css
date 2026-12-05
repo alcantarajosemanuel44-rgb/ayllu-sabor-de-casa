@@ -1,0 +1,1961 @@
+
+/* =====================================================
+   AYLLU RESTAURANT
+   Diseño premium | Negro + Dorado
+===================================================== */
+
+:root {
+    --gold: #c99a45;
+    --gold-light: #e2bb70;
+    --gold-dark: #986b28;
+    --black: #151515;
+    --black-light: #202020;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --gray: #777777;
+    --border: #e9e4da;
+    --shadow: 0 12px 35px rgba(0,0,0,.09);
+    --radius: 18px;
+    --transition: .3s ease;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--black);
+    box-shadow: 0 7px 22px rgba(201,154,69,.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(201,154,69,.35);
+}
+
+.btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,.6);
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(21,21,21,.97);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 25px rgba(0,0,0,.15);
+}
+
+.navbar .container {
+    min-height: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 175px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    color: #eeeeee;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.account-link {
+    color: white;
+    font-size: 19px;
+    transition: var(--transition);
+}
+
+.account-link:hover {
+    color: var(--gold);
+}
+
+.cart-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border-radius: 30px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.cart-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+#cart-count {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: var(--black);
+    color: white;
+    font-size: 11px;
+}
+
+/* =====================================================
+   HERO / PORTADA
+===================================================== */
+
+.hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    color: white;
+
+    background:
+        linear-gradient(90deg,
+            rgba(0,0,0,.91) 0%,
+            rgba(0,0,0,.73) 48%,
+            rgba(0,0,0,.25) 100%),
+        url('../img/hero.jpg') center/cover no-repeat;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg,
+        rgba(0,0,0,.3),
+        transparent 45%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 690px;
+    padding: 110px 0;
+    animation: fadeUp .8s ease both;
+}
+
+.hero-subtitle {
+    display: inline-block;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.13;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold-light);
+}
+
+.hero-content > p {
+    max-width: 570px;
+    color: #dedede;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 38px;
+}
+
+.hero-trust span {
+    color: #eeeeee;
+    font-size: 12px;
+}
+
+.hero-trust i {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+/* =====================================================
+   BENEFICIOS
+===================================================== */
+
+.benefits {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 30px 0;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 10px 20px;
+    border-right: 1px solid var(--border);
+}
+
+.benefit-item:last-child {
+    border-right: none;
+}
+
+.benefit-item > i {
+    font-size: 28px;
+    color: var(--gold-dark);
+}
+
+.benefit-item h3 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.benefit-item p {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+/* =====================================================
+   SECCIONES GENERALES
+===================================================== */
+
+.section {
+    padding: 95px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-subtitle {
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.section-description {
+    max-width: 600px;
+    margin: auto;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =====================================================
+   PROMOCIONES
+===================================================== */
+
+.promotions-preview {
+    background: var(--cream);
+}
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 22px;
+}
+
+.promo-main {
+    min-height: 370px;
+    display: flex;
+    align-items: flex-end;
+    padding: 35px;
+    color: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+
+    background:
+        linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,.15)),
+        url('../img/promo.jpg') center/cover no-repeat;
+}
+
+.promo-content h2 {
+    font-size: 31px;
+    line-height: 1.25;
+    margin: 13px 0;
+}
+
+.promo-content p {
+    color: #dddddd;
+    font-size: 13px;
+    margin-bottom: 23px;
+}
+
+.promo-label {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.promo-small {
+    position: relative;
+    min-height: 370px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--black);
+    color: white;
+}
+
+.promo-small img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.promo-small:hover img {
+    transform: scale(1.08);
+}
+
+.promo-small::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.9), transparent 75%);
+}
+
+.promo-small-content {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 23px;
+}
+
+.promo-small-content span {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.promo-small-content h3 {
+    font-size: 22px;
+    margin: 7px 0;
+}
+
+.promo-small-content a {
+    font-size: 12px;
+    color: white;
+    border-bottom: 1px solid var(--gold);
+}
+
+/* =====================================================
+   FAVORITOS / PRODUCTOS
+===================================================== */
+
+.favorites-section {
+    background: white;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.product-card:hover {
+    transform: translateY(-9px);
+    box-shadow: var(--shadow);
+}
+
+.product-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-badge {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    background: var(--gold);
+    color: var(--black);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.product-info {
+    padding: 23px;
+}
+
+.product-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: var(--gray);
+    font-size: 12px;
+    min-height: 40px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 19px;
+}
+
+.product-price {
+    color: var(--gold-dark);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.add-cart {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--black);
+    color: white;
+    transition: var(--transition);
+}
+
+.add-cart:hover {
+    background: var(--gold);
+    color: var(--black);
+    transform: rotate(-35deg);
+}
+
+.center-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+}
+
+/* =====================================================
+   EXPERIENCIA AYLLU
+===================================================== */
+
+.experience-section {
+    background: #f0ebe2;
+    padding: 95px 0;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.experience-image {
+    position: relative;
+}
+
+.experience-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.experience-content h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+    margin: 15px 0 22px;
+}
+
+.experience-content h2 span {
+    color: var(--gold-dark);
+}
+
+.experience-content p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+/* =====================================================
+   DELIVERY
+===================================================== */
+
+.delivery-section {
+    padding: 65px 0;
+    background: var(--black);
+    color: white;
+}
+
+.delivery-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.delivery-content h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 12px 0;
+}
+
+.delivery-content p {
+    color: #cccccc;
+    font-size: 13px;
+    max-width: 580px;
+    margin-bottom: 25px;
+}
+
+.delivery-icon {
+    width: 145px;
+    height: 145px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(201,154,69,.4);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 65px;
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    background: #101010;
+    color: white;
+    padding: 65px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 55px;
+    margin-bottom: 45px;
+}
+
+.footer-logo {
+    width: 180px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.footer-about p {
+    color: #aaaaaa;
+    font-size: 12px;
+    max-width: 330px;
+    line-height: 1.9;
+}
+
+.footer h3 {
+    color: var(--gold-light);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links a {
+    color: #aaaaaa;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+    transform: translateX(4px);
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.social-links a {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #292929;
+    color: white;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background: var(--gold);
+    color: var(--black);
+    transform: translateY(-4px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #303030;
+    padding-top: 23px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #888888;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+/* =====================================================
+   CARRITO
+===================================================== */
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -460px;
+    width: min(430px, 100%);
+    height: 100vh;
+    z-index: 2000;
+    background: white;
+    box-shadow: -10px 0 35px rgba(0,0,0,.15);
+    transition: right .35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    padding: 23px;
+    background: var(--black);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h2 {
+    font-size: 19px;
+}
+
+.cart-close {
+    background: transparent;
+    color: white;
+    font-size: 29px;
+}
+
+.cart-items {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cart-footer {
+    padding: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.cart-checkout {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    background: #25d366;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.cart-checkout:hover {
+    background: #1eae53;
+}
+
+/* =====================================================
+   WHATSAPP FLOTANTE
+===================================================== */
+
+.whatsapp-float {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1500;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #25d366;
+    color: white;
+    font-size: 31px;
+    box-shadow: 0 6px 25px rgba(0,0,0,.22);
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* =====================================================
+   ANIMACIONES
+===================================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .navbar .container {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .promo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .promo-main {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar .container {
+        justify-content: space-between;
+    }
+
+    .brand img {
+        width: 135px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 8px 0;
+    }
+
+    .nav-links {
+        width: max-content;
+        margin: auto;
+        gap: 20px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .cart-button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 570px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        padding: 15px 0;
+    }
+
+    .benefit-item {
+        justify-content: flex-start;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 17px 10px;
+    }
+
+    .benefit-item:last-child {
+        border-bottom: none;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .promo-grid,
+    .products-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .promo-main {
+        grid-column: 1 / -1;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .experience-image img {
+        height: 340px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-trust {
+        gap: 12px;
+    }
+
+    .hero-trust span {
+        font-size: 10px;
+    }
+
+    .promo-grid,
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-main {
+        min-height: 330px;
+        grid-column: auto;
+        padding: 25px;
+    }
+
+    .promo-small {
+        min-height: 300px;
+    }
+
+    .product-image {
+        height: 235px;
+    }
+
+    .experience-image img {
+        height: 270px;
+    }
+
+    .delivery-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .delivery-icon {
+        width: 95px;
+        height: 95px;
+        font-size: 42px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        right: 17px;
+        bottom: 17px;
+    }
+}
+
+/* ==========================================
+   AYLLU RESTAURANT - CARRITO PREMIUM
+========================================== */
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 420px;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #171411;
+    color: #f8f1e7;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.45);
+    transition: right 0.4s ease;
+    border-left: 1px solid rgba(201, 154, 69, 0.35);
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+/* ENCABEZADO */
+
+.cart-header {
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #211b13, #111);
+    border-bottom: 1px solid rgba(201, 154, 69, 0.3);
+}
+
+.cart-header h3 {
+    color: #d9ad61;
+    font-size: 23px;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cart-header h3::before {
+    content: "✦ ";
+    color: #c99a45;
+}
+
+.cart-header button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(201, 154, 69, 0.4);
+    border-radius: 50%;
+    background: transparent;
+    color: #d9ad61;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-header button:hover {
+    background: #c99a45;
+    color: #171411;
+    transform: rotate(90deg);
+}
+
+/* LISTA DE PRODUCTOS */
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-items::-webkit-scrollbar {
+    width: 5px;
+}
+
+.cart-items::-webkit-scrollbar-thumb {
+    background: #a77b35;
+    border-radius: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    margin-bottom: 14px;
+    background: #242019;
+    border: 1px solid rgba(201, 154, 69, 0.2);
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.cart-item:hover {
+    border-color: #c99a45;
+    transform: translateY(-2px);
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h4 {
+    color: #fff4e2;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.cart-item-info p {
+    color: #d9ad61;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+/* CANTIDAD */
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.cart-quantity button {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    border: 1px solid #a77b35;
+    background: transparent;
+    color: #e4bd75;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cart-quantity button:hover {
+    background: #c99a45;
+    color: #171411;
+}
+
+.cart-quantity span {
+    color: white;
+    font-weight: 600;
+    min-width: 12px;
+    text-align: center;
+}
+
+/* ELIMINAR */
+
+.cart-remove {
+    background: transparent;
+    border: none;
+    color: #b77b69;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 9px;
+    transition: 0.2s;
+}
+
+.cart-remove:hover {
+    color: #ff6555;
+    transform: scale(1.15);
+}
+
+/* CARRITO VACÍO */
+
+.cart-empty {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #b8aa96;
+}
+
+.cart-empty i {
+    font-size: 48px;
+    color: #c99a45;
+    margin-bottom: 18px;
+}
+
+.cart-empty p {
+    font-size: 18px;
+    color: #fff0d5;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cart-empty span {
+    font-size: 13px;
+}
+
+/* PIE DEL CARRITO */
+
+.cart-footer {
+    padding: 23px;
+    background: #211c15;
+    border-top: 1px solid rgba(201, 154, 69, 0.3);
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cart-footer h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f8f1e7;
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+.cart-footer h3 span {
+    color: #e0b65f;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.cart-footer button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #d9ad61, #a8792e);
+    color: #171411;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-footer button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(201, 154, 69, 0.2);
+}
+
+/* MÓVILES */
+
+@media (max-width: 480px) {
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+
+    .cart-header {
+        padding: 20px;
+    }
+
+    .cart-items {
+        padding: 15px;
+    }
+
+    .cart-footer {
+        padding: 18px;
+    }
+}
+
+/* ==========================================
+   AYLLU - ANIMACIONES GENERALES
+========================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accesibilidad: respetar movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================
+   AYLLU - FORMULARIO DE PEDIDO
+========================================= */
+
+.checkout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0, 0, 0, .82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    backdrop-filter: blur(5px);
+}
+
+.checkout-overlay.active {
+    display: flex;
+}
+
+.checkout-box {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 27px;
+    border: 1px solid rgba(201, 154, 69, .5);
+    border-radius: 17px;
+    background: #171411;
+    color: #f8f1e7;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+
+.checkout-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid rgba(201, 154, 69, .3);
+}
+
+.checkout-header span {
+    color: #c99a45;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.checkout-header h2 {
+    color: #f5d69c;
+    font-size: 23px;
+    margin: 6px 0 0;
+}
+
+.checkout-header button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #8e6a32;
+    border-radius: 50%;
+    background: transparent;
+    color: #e3bd78;
+    cursor: pointer;
+}
+
+.checkout-box label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #e6c78f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.checkout-box input,
+.checkout-box select,
+.checkout-box textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #514331;
+    border-radius: 8px;
+    outline: none;
+    background: #242019;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.checkout-box input:focus,
+.checkout-box select:focus,
+.checkout-box textarea:focus {
+    border-color: #c99a45;
+    box-shadow: 0 0 0 2px rgba(201, 154, 69, .12);
+}
+
+.checkout-box input::placeholder,
+.checkout-box textarea::placeholder {
+    color: #928675;
+}
+
+.checkout-box select option {
+    background: #242019;
+    color: white;
+}
+
+.checkout-note {
+    margin: 17px 0;
+    padding: 12px;
+    border-left: 3px solid #c99a45;
+    background: #242019;
+    color: #c7b99f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.checkout-submit {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #d9ad61, #a8792e);
+    color: #171411;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.checkout-submit:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.checkout-submit i {
+    margin-right: 7px;
+}
+
+@media (max-width: 480px) {
+    .checkout-box {
+        padding: 21px;
+    }
+
+    .checkout-header h2 {
+        font-size: 20px;
+    }
+}
+
+/* ===== INFORMACIÓN DE CONTACTO ===== */
+
+.contact-info,
+.contact-form {
+    background: #191611;
+    border: 1px solid rgba(201,154,69,.25);
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: #f5d69c;
+    margin-bottom: 12px;
+}
+
+.contact-description {
+    color: #b8ad9b;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(201,154,69,.12);
+    color: #d9ad61;
+    font-size: 20px;
+}
+
+.contact-item h3 {
+    color: #f5d69c;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.contact-item p,
+.contact-item a {
+    color: #c7bda9;
+    font-size: 14px;
+    line-height: 1.7;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: #d9ad61;
+}
+
+/* ===== REDES SOCIALES DEL FOOTER ===== */
+
+.footer .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.footer .social-links a {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #292929;
+    color: white;
+    transition: var(--transition);
+}
+
+.footer .social-links a:hover {
+    background: var(--gold);
+    color: var(--black);
+    transform: translateY(-4px);
+}
+
+/* ===== REDES SOCIALES DE CONTACTO ===== */
+
+/* ===== REDES SOCIALES CONTACTO AYLLU ===== */
+
+.contact-section .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.contact-section .social-links a,
+.contact-section .social-pending {
+    width: auto;
+    height: auto;
+    min-height: 58px;
+    padding: 12px 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: 1px solid #80612f;
+    border-radius: 10px;
+    background: #211c15;
+    color: #e6c78f;
+
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .3s ease;
+}
+
+.contact-section .social-links a:hover {
+    background: #c99a45;
+    color: #171411;
+    transform: translateY(-3px);
+}
+
+.contact-section .social-links i {
+    font-size: 18px;
+}
+
+.contact-section .social-links img,
+.contact-section .social-pending img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.contact-section .social-pending small {
+    font-size: 11px;
+    color: #d9ad61;
+}
+/* ===== FORMULARIO ===== */
+
+.contact-form label {
+    display: block;
+    color: #e6c78f;
+    font-size: 13px;
+    margin: 17px 0 7px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #514331;
+    border-radius: 8px;
+    background: #242019;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #c99a45;
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#d9ad61,#a8792e);
+    color: #171411;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-submit:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+        padding: 45px 15px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+}
+
+/* =====================================
+   NAVEGACIÓN PRINCIPAL AYLLU
+   NEGRO + DORADO
+===================================== */
+
+.navbar,
+header {
+    background: #080808;
+}
+
+.nav-links a {
+    color: #D4AF37 !important;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #FFFFFF !important;
+}
+
+/* Línea dorada al pasar el mouse */
+.nav-links a::after {
+    background: #D4AF37;
+}
+
+/* Botón del menú móvil */
+.menu-toggle {
+    color: #D4AF37;
+    border-color: #D4AF37;
+}
+
+/* =====================================
+   IDENTIDAD VISUAL AYLLU - DORADO
+===================================== */
+
+/* Nombre AYLLU del encabezado */
+.logo,
+.logo a,
+.logo span,
+.navbar-brand,
+.brand-name {
+    color: #D4AF37 !important;
+    font-weight: 800;
+}
+
+/* Nombre de usuario y cuenta */
+.account-name,
+.profile-name,
+.user-name,
+.user-info h3,
+.user-info h4 {
+    color: #D4AF37 !important;
+}
+
+/* Enlaces del menú */
+.nav-links a {
+    color: #D4AF37 !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #FFFFFF !important;
+}
+
+/* =====================================
+   ENCABEZADO AYLLU - NEGRO Y DORADO
+===================================== */
+
+.header {
+    background: #080808 !important;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* LOGO */
+.header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: #D4AF37 !important;
+    line-height: 1.1;
+}
+
+.logo-text strong {
+    font-size: 23px;
+    font-weight: 800;
+    color: #D4AF37 !important;
+}
+
+.logo-text small {
+    font-size: 12px;
+    font-weight: 700;
+    color: #D4AF37 !important;
+}
+
+/* NAVEGACIÓN */
+.header .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.header .nav-links a {
+    color: #D4AF37 !important;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.header .nav-links a:hover,
+.header .nav-links a.active {
+    color: #FFFFFF !important;
+}
+
+/* MI CUENTA */
+.header .btn-account {
+    color: #D4AF37 !important;
+    border: 1px solid #D4AF37;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.header .btn-account:hover {
+    background: #D4AF37;
+    color: #080808 !important;
+}
+
+/* ADAPTACIÓN MÓVIL */
+@media (max-width: 900px) {
+    .header .container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* MAPA AYLLU */
+
+.contact-map {
+    padding: 65px 20px;
+    background: #11100E;
+    border-top: 1px solid rgba(201,154,69,.2);
+}
+
+.contact-map-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.contact-map-header h2 {
+    color: #F3D69E;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.contact-map-header p {
+    color: #D0C7B9;
+    font-size: 13px;
+}
+
+.contact-map-frame {
+    max-width: 1100px;
+    margin: auto;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid rgba(201,154,69,.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+.contact-map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contact-map-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #F3D69E;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .contact-map-frame {
+        height: 300px;
+    }
+
+    .contact-map-header h2 {
+        font-size: 24px;
+    }
+}

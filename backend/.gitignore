@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Archivos temporales
+.DS_Store
+Thumbs.db
+
+# Copias de seguridad
+*.backup
+server.backup.js
+backend/server.backup.js
+backend/crear-admin.js
+backend/test-db.js
+BD/
+# Dependencias del proyecto principal
+/node_modules/
+
+# Dependencias del backend
+/backend/node_modules/
+# Archivos de carga del servidor
+/backend/uploads/

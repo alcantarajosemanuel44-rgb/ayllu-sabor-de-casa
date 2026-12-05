@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AYLLU RESTAURANT | Sabor que nos une</title>
+
+    <meta name="description" content="Descubre los sabores de AYLLU RESTAURANT. Parrillas, mostritos, alitas, pastas y promociones especiales.">
+    <meta name="theme-color" content="#0b0b0b">
+
+    <!-- Favicon y logo -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+
+    <!-- Ajustes finales de accesibilidad y adaptación para la página de inicio -->
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            min-width: 320px;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 3px;
+        }
+
+        .promo-small img,
+        .product-image img,
+        .experience-image img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .cart-button,
+        .cart-close,
+        .chatbot-toggle,
+        .chatbot-close {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding-top: 55px;
+                padding-bottom: 55px;
+            }
+
+            .hero-content {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(32px, 9vw, 42px);
+                overflow-wrap: break-word;
+            }
+
+            .hero-content > p,
+            .section-description {
+                overflow-wrap: break-word;
+            }
+
+            .hero-buttons {
+                width: 100%;
+                gap: 12px;
+            }
+
+            .hero-buttons .btn {
+                justify-content: center;
+                min-height: 46px;
+            }
+
+            .benefits-grid,
+            .promo-grid,
+            .products-grid,
+            .experience-grid,
+            .footer-grid {
+                min-width: 0;
+            }
+
+            .promo-card,
+            .promo-small,
+            .product-card {
+                min-width: 0;
+            }
+
+            .promo-small img,
+            .product-image img {
+                height: 220px;
+            }
+
+            .checkout-box {
+                width: min(100% - 24px, 480px);
+                max-height: calc(100dvh - 24px);
+                overflow-y: auto;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .brand img {
+                width: 96px;
+            }
+
+            .cart-button {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .cart-button span:nth-of-type(1) {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero-trust {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="navbar">
+        <div class="container">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo/logo.png" alt="Logo AYLLU RESTAURANT">
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="menu.html">Nuestra carta</a></li>
+                    <li><a href="promociones.html">Promociones</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <!-- Acciones del encabezado -->
+            <div class="nav-actions">
+                <button class="cart-button" type="button" onclick="abrirCarrito()" aria-label="Abrir mi pedido">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Mi pedido</span>
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="container">
+
+            <div class="hero-content">
+
+                <span class="hero-subtitle">
+                    BIENVENIDOS A AYLLU RESTAURANT
+                </span>
+
+                <h1>
+                    El verdadero sabor
+                    <span>se comparte.</span>
+                </h1>
+
+                <p>
+                    Disfruta de deliciosas parrillas, mostritos, alitas
+                    y mucho más. Preparamos cada plato con pasión
+                    para compartir momentos inolvidables.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="menu.html" class="btn btn-primary">
+                        <i class="fa-solid fa-utensils"></i>
+                        Explorar nuestra carta
+                    </a>
+
+                    <a href="promociones.html" class="btn btn-outline">
+                        Ver promociones
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span><i class="fa-solid fa-fire"></i> Preparado al momento</span>
+                    <span><i class="fa-solid fa-heart"></i> Hecho con pasión</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- ================= BENEFICIOS ================= -->
+    <section class="benefits">
+        <div class="container benefits-grid">
+
+            <div class="benefit-item">
+                <i class="fa-solid fa-fire"></i>
+                <div>
+                    <h3>Sabor auténtico</h3>
+                    <p>Platos preparados con dedicación.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <i class="fa-solid fa-bowl-food"></i>
+                <div>
+                    <h3>Gran variedad</h3>
+                    <p>Opciones para todos los gustos.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <i class="fa-solid fa-motorcycle"></i>
+                <div>
+                    <h3>Delivery</h3>
+                    <p>Coordina tu entrega con nosotros.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= PROMOCIONES ================= -->
+    <section class="section promotions-preview">
+
+        <div class="container">
+
+            <div class="section-header">
+                <span class="section-subtitle">OFERTAS ESPECIALES</span>
+                <h2 class="section-title">Promociones para disfrutar</h2>
+                <p class="section-description">
+                    Descubre nuestras ofertas y comparte algo delicioso.
+                </p>
+            </div>
+
+            <div class="promo-grid">
+
+                <article class="promo-card promo-main">
+                    <div class="promo-content">
+                        <span class="promo-label">PROMOCIONES AYLLU</span>
+                        <h2>¡Un antojo siempre merece la pena!</h2>
+                        <p>Conoce nuestras promociones disponibles.</p>
+
+                        <a href="promociones.html" class="btn btn-primary">
+                            Ver promociones
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="promo-small">
+                    <img loading="lazy" decoding="async" src="img/productos/Alitas Acevichadas.jpg" alt="Promoción de alitas AYLLU">
+
+                    <div class="promo-small-content">
+                        <span>ESPECIALIDAD</span>
+                        <h3>Alitas AYLLU</h3>
+                        <a href="menu.html">Descubrir carta →</a>
+                    </div>
+                </article>
+
+                <article class="promo-small">
+                    <img loading="lazy" decoding="async" src="img/productos/Parrilla Ayllu.jpg" alt="Parrillas AYLLU">
+
+                    <div class="promo-small-content">
+                        <span>PARA COMPARTIR</span>
+                        <h3>Parrillas deliciosas</h3>
+                        <a href="menu.html">Descubrir carta →</a>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FAVORITOS ================= -->
+    <section class="section favorites-section">
+
+        <div class="container">
+
+            <div class="section-header">
+                <span class="section-subtitle">RECOMENDACIONES</span>
+                <h2 class="section-title">Los favoritos de Ayllu</h2>
+                <p class="section-description">
+                    Algunos de nuestros platos para despertar tu apetito.
+                </p>
+            </div>
+
+            <div class="products-grid">
+
+                <!-- PRODUCTO 1 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="img/productos/Mostrito Parrillero.jpg" alt="Mostrito AYLLU">
+                        <span class="product-badge">Favorito</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3>Mostrito AYLLU</h3>
+                        <p>Una deliciosa combinación para disfrutar.</p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">Ver carta</span>
+                            <a href="menu.html" class="add-cart" aria-label="Ver mostritos">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 2 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="img/productos/Parrilla Mixta.png" alt="Parrilla AYLLU">
+                        <span class="product-badge">Especialidad</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3>Parrillas</h3>
+                        <p>Disfruta el sabor de una buena parrilla.</p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">Ver carta</span>
+                            <a href="menu.html" class="add-cart" aria-label="Ver parrillas">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 3 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="img/productos/Alitas BBQ.webp" alt="Alitas AYLLU">
+                        <span class="product-badge">8 sabores</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3>Alitas AYLLU</h3>
+                        <p>Elige tu sabor favorito y disfruta.</p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">Ver carta</span>
+                            <a href="menu.html" class="add-cart" aria-label="Ver alitas">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="center-button">
+                <a href="menu.html" class="btn btn-primary">
+                    Explorar toda la carta
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= EXPERIENCIA AYLLU ================= -->
+    <section class="experience-section">
+
+        <div class="container experience-grid">
+
+            <div class="experience-image">
+                <!-- Aquí colocarás la fotografía real del restaurante -->
+                <img loading="lazy" decoding="async" src="img/experiencia.jpg" alt="Local de AYLLU RESTAURANT">
+            </div>
+
+            <div class="experience-content">
+
+                <span class="section-subtitle">NUESTRA ESENCIA</span>
+
+                <h2>
+                    Más que comida,
+                    <span>momentos para compartir.</span>
+                </h2>
+
+                <p>
+                    En AYLLU creemos que la buena comida reúne a las personas.
+                    Por eso buscamos ofrecer sabores deliciosos y una experiencia
+                    agradable en cada pedido.
+                </p>
+
+                <a href="nosotros.html" class="btn btn-primary">
+                    Conoce nuestra historia
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DELIVERY ================= -->
+    <section class="delivery-section">
+
+        <div class="container delivery-content">
+
+            <div>
+                <span class="section-subtitle">AYLLU HASTA TU PUERTA</span>
+
+                <h2>¿Se te antojó algo delicioso?</h2>
+
+                <p>
+                    Haz tu pedido por nuestra web y coordina la entrega
+                    directamente con nuestro equipo.
+                </p>
+
+                <a href="menu.html" class="btn btn-primary">
+                    Realizar mi pedido
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </a>
+            </div>
+
+            <div class="delivery-icon">
+                <i class="fa-solid fa-motorcycle"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <img src="img/logo/logo.png" alt="AYLLU RESTAURANT" class="footer-logo">
+
+                    <p>
+                        Sabores que unen, momentos que perduran.
+                        Gracias por elegir AYLLU RESTAURANT.
+                    </p>
+
+                    <div class="social-links">
+
+                        <a href="https://wa.me/51938411599"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                        <a href="https://www.tiktok.com/@ayllusabor0"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/ayllu_sabor_de_casa/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+                    <h3>Enlaces rápidos</h3>
+
+                    <div class="footer-links">
+                        <a href="index.html">Inicio</a>
+                        <a href="menu.html">Nuestra carta</a>
+                        <a href="promociones.html">Promociones</a>
+                        <a href="nosotros.html">Sobre nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h3>Contáctanos</h3>
+
+                    <div class="footer-links">
+                        <a href="https://wa.me/51938411599" target="_blank">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            938 411 599
+                        </a>
+
+                        <a href="https://www.tiktok.com/@ayllusabor0"
+                           target="_blank">
+                            <i class="fa-brands fa-tiktok"></i>
+                            @ayllusabor0
+                        </a>
+
+                        <a href="contacto.html">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ubicación y horarios
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 AYLLU RESTAURANT.
+                    Todos los derechos reservados.
+                </p>
+                <p>Diseñado con pasión para compartir buenos sabores.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= CARRITO ================= -->
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-bag-shopping"></i> Mi pedido</h2>
+
+            <button class="cart-close"
+                    type="button"
+                    onclick="cerrarCarrito()"
+                    aria-label="Cerrar carrito">
+                &times;
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Los productos se mostrarán desde JavaScript -->
+        </div>
+
+        <div class="cart-footer">
+            <h3>
+                Total:
+                <span id="cartTotal">S/ 0.00</span>
+            </h3>
+
+            <button type="button" onclick="abrirFormularioPedido()">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Continuar con mi pedido
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= FORMULARIO DE DATOS DEL CLIENTE ================= -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+
+        <div class="checkout-box">
+
+            <div class="checkout-header">
+                <div>
+                    <span>AYLLU RESTAURANT</span>
+                    <h2>Datos de tu pedido</h2>
+                </div>
+
+                <button type="button"
+                        onclick="cerrarFormularioPedido()"
+                        aria-label="Cerrar formulario">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="checkoutForm">
+
+                <label for="clienteNombre">Nombre y apellidos *</label>
+                <input
+                    type="text"
+                    id="clienteNombre"
+                    placeholder="Ej. Manuel Alcántara"
+                    required
+                    maxlength="80"
+                    autocomplete="name"
+                >
+
+                <label for="clienteCelular">Número de celular *</label>
+                <input
+                    type="tel"
+                    id="clienteCelular"
+                    placeholder="Ej. 987654321"
+                    inputmode="numeric"
+                    pattern="[0-9]{9}"
+                    maxlength="9"
+                    required
+                    autocomplete="tel"
+                >
+
+                <label for="tipoPedido">¿Cómo deseas recibir tu pedido? *</label>
+
+                <select id="tipoPedido" required>
+                    <option value="delivery">Delivery</option>
+                    <option value="recojo">Recojo en el local</option>
+                </select>
+
+                <div id="datosDelivery">
+
+                    <label for="clienteDireccion">Dirección de entrega *</label>
+                    <input
+                        type="text"
+                        id="clienteDireccion"
+                        placeholder="Ej. Av. España 123"
+                        maxlength="150"
+                    >
+
+                    <label for="clienteReferencia">Referencia de ubicación</label>
+                    <input
+                        type="text"
+                        id="clienteReferencia"
+                        placeholder="Ej. Frente al parque..."
+                        maxlength="150"
+                    >
+
+                </div>
+
+                <label for="clienteIndicaciones">Indicaciones adicionales</label>
+
+                <textarea
+                    id="clienteIndicaciones"
+                    rows="3"
+                    placeholder="Alguna indicación para tu pedido..."
+                    maxlength="300"
+                ></textarea>
+
+                <p class="checkout-note">
+                    El costo y la coordinación del delivery se confirmarán por WhatsApp.
+                </p>
+
+                <button type="submit" class="checkout-submit">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Enviar pedido por WhatsApp
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= WHATSAPP FLOTANTE ================= -->
+    <a href="https://wa.me/51938411599"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Escribir por WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+
+    <!-- CHATBOT AYLLU -->
+    <div class="chatbot-widget">
+
+        <button type="button" id="chatbot-toggle" class="chatbot-toggle" aria-label="Abrir asistente virtual" aria-controls="chatbot-window" aria-expanded="false">
+            💬
+        </button>
+
+        <section id="chatbot-window" class="chatbot-window">
+
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">A</div>
+
+                <div class="chatbot-title">
+                    <h3>AYLLU RESTAURANT</h3>
+                    <span>● Asistente virtual</span>
+                </div>
+
+                <button type="button" id="chatbot-close" class="chatbot-close" aria-label="Cerrar asistente virtual">×</button>
+            </div>
+
+            <div id="chatbot-messages" class="chatbot-messages"></div>
+
+            <div class="chatbot-footer">
+                <p>Atención virtual de AYLLU</p>
+            </div>
+
+        </section>
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+
+</body>
+</html>

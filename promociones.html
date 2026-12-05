@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Promociones | AYLLU RESTAURANT</title>
+
+    <meta name="description"
+        content="Descubre los combos y promociones de AYLLU RESTAURANT. Parrillas y alitas para compartir.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+
+    <!-- CHATBOT GLOBAL -->
+    <script src="js/chatbot-global.js" defer></script>
+
+    <!-- ESTILOS DE PROMOCIONES -->
+    <style>
+
+        /* =====================================
+           PROMOCIONES AYLLU
+        ===================================== */
+
+        .promotions-hero {
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.90)),
+                url('img/hero.jpg') center/cover no-repeat;
+            border-bottom: 1px solid rgba(201,154,69,.25);
+        }
+
+        .promotions-hero h1 {
+            font-size: clamp(38px, 6vw, 62px);
+            margin: 12px 0;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .promotions-hero h1 span {
+            color: var(--gold-light);
+        }
+
+        .promotions-hero p {
+            max-width: 600px;
+            margin: auto;
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* SECCIÓN DE PROMOCIONES */
+
+        .promotions-section {
+            padding: 75px 0;
+        }
+
+        .promotions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+
+        /* TARJETAS */
+
+        .promotion-card {
+            min-width: 0;
+            overflow: hidden;
+            background: #191713;
+            border: 1px solid rgba(201,154,69,.25);
+            border-radius: 15px;
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+
+        .promotion-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,.25);
+        }
+
+
+        /* IMÁGENES */
+
+        .promotion-image {
+            height: 240px;
+            overflow: hidden;
+            background: #242019;
+        }
+
+        .promotion-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .promotion-card:hover .promotion-image img {
+            transform: scale(1.06);
+        }
+
+
+        /* CONTENIDO */
+
+        .promotion-content {
+            padding: 25px;
+        }
+
+        .promotion-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: rgba(201,154,69,.15);
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .promotion-content h3 {
+            margin: 14px 0 8px;
+            color: #f5dfb8;
+            font-size: 21px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .promotion-content p {
+            color: #bdb4a7;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 45px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* PRECIO */
+
+        .promotion-price {
+            margin: 20px 0;
+            color: var(--gold-light);
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .promotion-price small {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+
+        /* BOTÓN */
+
+        .promotion-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 46px;
+            padding: 13px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d9ad61, #a8792e);
+            color: #171411;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .promotion-button:hover {
+            filter: brightness(1.12);
+            transform: translateY(-2px);
+        }
+
+        .promotion-button:focus-visible {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 4px;
+        }
+
+
+        /* MENSAJES */
+
+        .promotion-note {
+            margin-top: 35px;
+            text-align: center;
+            color: #aaa092;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .promotions-grid .promotion-note {
+            grid-column: 1 / -1;
+            margin: 25px 0;
+        }
+
+
+        /* LLAMADA A LA ACCIÓN */
+
+        .promotion-cta {
+            padding: 65px 20px;
+            text-align: center;
+            background: #11100e;
+            border-top: 1px solid rgba(201,154,69,.2);
+        }
+
+        .promotion-cta h2 {
+            color: #f5dfb8;
+            font-size: clamp(25px, 4vw, 36px);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .promotion-cta p {
+            color: #bbb;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* TABLETS */
+
+        @media (max-width: 900px) {
+
+            .promotions-hero {
+                padding: 85px 20px;
+            }
+
+            .promotions-grid {
+                gap: 20px;
+            }
+
+            .promotion-content {
+                padding: 22px;
+            }
+
+        }
+
+
+        /* CELULARES */
+
+        @media (max-width: 650px) {
+
+            .promotions-hero {
+                padding: 70px 15px;
+            }
+
+            .promotions-hero h1 {
+                font-size: clamp(34px, 8vw, 42px);
+            }
+
+            .promotions-hero p {
+                font-size: 13px;
+            }
+
+            .promotions-section {
+                padding: 50px 0;
+            }
+
+            .promotions-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 20px;
+                margin-top: 30px;
+            }
+
+            .promotion-image {
+                height: 220px;
+            }
+
+            .promotion-content {
+                padding: 20px;
+            }
+
+            .promotion-content h3 {
+                font-size: 19px;
+            }
+
+            .promotion-price {
+                font-size: 27px;
+            }
+
+            .promotion-cta {
+                padding: 55px 15px;
+            }
+
+        }
+
+
+        /* CELULARES PEQUEÑOS */
+
+        @media (max-width: 380px) {
+
+            .promotions-hero {
+                padding: 60px 12px;
+            }
+
+            .promotions-hero h1 {
+                font-size: 34px;
+            }
+
+            .promotion-image {
+                height: 190px;
+            }
+
+            .promotion-content {
+                padding: 17px;
+            }
+
+            .promotion-content h3 {
+                font-size: 18px;
+            }
+
+            .promotion-price {
+                font-size: 25px;
+            }
+
+            .promotion-button {
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+
+        }
+
+
+        /* ACCESIBILIDAD */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .promotion-card,
+            .promotion-image img,
+            .promotion-button {
+                transition: none;
+            }
+
+            .promotion-card:hover,
+            .promotion-button:hover {
+                transform: none;
+            }
+
+            .promotion-card:hover .promotion-image img {
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER / NAVEGACIÓN
+    ====================================== -->
+
+    <header class="navbar">
+
+        <div class="container">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo/logo.png" alt="AYLLU RESTAURANT">
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html">Inicio</a>
+                    </li>
+
+                    <li>
+                        <a href="menu.html">Nuestra carta</a>
+                    </li>
+
+                    <li>
+                        <a href="promociones.html" class="active">Promociones</a>
+                    </li>
+
+                    <li>
+                        <a href="nosotros.html">Nosotros</a>
+                    </li>
+
+                    <li>
+                        <a href="contacto.html">Contacto</a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button
+                    class="cart-button"
+                    type="button"
+                    onclick="abrirCarrito()"
+                    aria-label="Abrir mi pedido">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <span>Mi pedido</span>
+
+                    <span id="cart-count">0</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         PORTADA
+    ====================================== -->
+
+    <section class="promotions-hero">
+
+        <div class="container">
+
+            <span class="section-subtitle">
+                SABORES PARA COMPARTIR
+            </span>
+
+            <h1>
+                Nuestras <span>promociones</span>
+            </h1>
+
+            <p>
+                Descubre nuestros combos especiales y disfruta
+                del auténtico sabor de AYLLU RESTAURANT.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PROMOCIONES DINÁMICAS
+    ====================================== -->
+
+    <main class="promotions-section">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <span class="section-subtitle">
+                    COMBOS AYLLU
+                </span>
+
+                <h2 class="section-title">
+                    Especiales para compartir
+                </h2>
+
+                <p class="section-description">
+                    Elige tu favorito y disfruta de nuestros sabores.
+                </p>
+
+            </div>
+
+            <div class="promotions-grid" id="promotionsGrid">
+
+                <p class="promotion-note">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    Cargando nuestras promociones...
+                </p>
+
+            </div>
+
+            <p class="promotion-note">
+                Los precios mostrados corresponden a nuestras promociones.
+                Consulta disponibilidad directamente con el restaurante.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         LLAMADA A LA ACCIÓN
+    ====================================== -->
+
+    <section class="promotion-cta">
+
+        <div class="container">
+
+            <span class="section-subtitle">
+                TE ESPERAMOS
+            </span>
+
+            <h2>
+                ¡Disfruta el sabor de AYLLU!
+            </h2>
+
+            <p>
+                Explora toda nuestra carta y encuentra tu plato favorito.
+            </p>
+
+            <a href="menu.html" class="btn btn-primary">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                Explorar nuestra carta
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <img
+                        src="img/logo/logo.png"
+                        alt="AYLLU RESTAURANT"
+                        class="footer-logo">
+
+                    <p>
+                        Sabores que unen, momentos que perduran.
+                        Gracias por elegir AYLLU RESTAURANT.
+                    </p>
+
+                    <div class="social-links">
+
+                        <a
+                            href="https://wa.me/51938411599"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="WhatsApp">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/ayllu_sabor_de_casa/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <a
+                            href="https://www.tiktok.com/@ayllusabor0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="TikTok">
+
+                            <i class="fa-brands fa-tiktok"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Enlaces rápidos</h3>
+
+                    <div class="footer-links">
+
+                        <a href="index.html">Inicio</a>
+                        <a href="menu.html">Nuestra carta</a>
+                        <a href="promociones.html">Promociones</a>
+                        <a href="nosotros.html">Nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Contáctanos</h3>
+
+                    <div class="footer-links">
+
+                        <a href="https://wa.me/51938411599">
+                            938 411 599
+                        </a>
+
+                        <a href="https://www.instagram.com/ayllu_sabor_de_casa/">
+                            @ayllu_sabor_de_casa
+                        </a>
+
+                        <a href="https://www.tiktok.com/@ayllusabor0">
+                            @ayllusabor0
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 AYLLU RESTAURANT.
+                    Todos los derechos reservados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         CARRITO
+    ====================================== -->
+
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <h2>
+                <i class="fa-solid fa-bag-shopping"></i>
+                Mi pedido
+            </h2>
+
+            <button
+                class="cart-close"
+                type="button"
+                onclick="cerrarCarrito()"
+                aria-label="Cerrar carrito">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <span>Total:</span>
+
+                <span id="cartTotal">S/ 0.00</span>
+
+            </div>
+
+            <button
+                class="cart-checkout"
+                type="button"
+                onclick="abrirFormularioPedido()">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Continuar pedido
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         FORMULARIO DE PEDIDO
+    ====================================== -->
+
+    <div class="checkout-overlay" id="checkoutOverlay">
+
+        <div class="checkout-box">
+
+            <div class="checkout-header">
+
+                <div>
+
+                    <span>AYLLU RESTAURANT</span>
+
+                    <h2>Completa tu pedido</h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    onclick="cerrarFormularioPedido()"
+                    aria-label="Cerrar formulario">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <form id="checkoutForm" onsubmit="enviarPedidoCliente(event)">
+
+                <label for="clienteNombre">
+                    Nombre completo
+                </label>
+
+                <input
+                    type="text"
+                    id="clienteNombre"
+                    placeholder="Escribe tu nombre"
+                    autocomplete="name"
+                    required>
+
+
+                <label for="clienteCelular">
+                    Número de celular
+                </label>
+
+                <input
+                    type="tel"
+                    id="clienteCelular"
+                    placeholder="Ejemplo: 987654321"
+                    pattern="[0-9]{9}"
+                    maxlength="9"
+                    autocomplete="tel"
+                    required>
+
+
+                <label for="tipoPedido">
+                    Tipo de pedido
+                </label>
+
+                <select id="tipoPedido" required>
+
+                    <option value="delivery">Delivery</option>
+
+                    <option value="recojo">Recojo en restaurante</option>
+
+                </select>
+
+
+                <div id="datosDelivery">
+
+                    <label for="clienteDireccion">
+                        Dirección de entrega
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clienteDireccion"
+                        placeholder="Tu dirección"
+                        autocomplete="street-address">
+
+
+                    <label for="clienteReferencia">
+                        Referencia
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clienteReferencia"
+                        placeholder="Ejemplo: cerca al parque">
+
+                </div>
+
+
+                <label for="clienteIndicaciones">
+                    Indicaciones adicionales (opcional)
+                </label>
+
+                <textarea
+                    id="clienteIndicaciones"
+                    rows="3"
+                    placeholder="Alguna indicación para tu pedido..."></textarea>
+
+
+                <div class="checkout-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Tu pedido será enviado por WhatsApp para coordinar
+                    la confirmación y la entrega.
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="checkout-submit">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Enviar pedido por WhatsApp
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         WHATSAPP FLOTANTE
+    ====================================== -->
+
+    <a
+        href="https://wa.me/51938411599"
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+
+    <!-- =====================================
+         JAVASCRIPT GENERAL
+    ====================================== -->
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+
+    <!-- =====================================
+         CARGAR PROMOCIONES DESDE SQL SERVER
+    ====================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", cargarPromociones);
+
+
+        async function cargarPromociones() {
+
+            const contenedor = document.getElementById("promotionsGrid");
+
+            try {
+
+                const respuesta = await fetch(
+                    "http://localhost:3000/api/promociones",
+                    { cache: "no-store" }
+                );
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudieron cargar las promociones.");
+                }
+
+                const promociones = await respuesta.json();
+
+                contenedor.innerHTML = "";
+
+                if (!Array.isArray(promociones) || promociones.length === 0) {
+
+                    contenedor.innerHTML = `
+                        <p class="promotion-note">
+                            Por el momento no tenemos promociones disponibles.
+                            ¡Pronto tendremos nuevas ofertas!
+                        </p>
+                    `;
+
+                    return;
+                }
+
+
+                promociones.forEach(promo => {
+
+                    const tarjeta = document.createElement("article");
+
+                    tarjeta.className = "promotion-card";
+
+                    const imagen = obtenerImagenPromocion(promo.Imagen);
+
+                    const etiqueta = promo.Etiqueta || "PROMOCIÓN ESPECIAL";
+
+                    const descripcion = promo.Descripcion || "Disfruta esta oferta especial.";
+
+                    const precio = Number(promo.Precio).toFixed(2);
+
+
+                    tarjeta.innerHTML = `
+
+                        <div class="promotion-image">
+
+                            <img
+                                src="${escaparHTML(imagen)}"
+                                alt="${escaparHTML(promo.Nombre)}"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="promotion-content">
+
+                            <span class="promotion-tag">
+                                <i class="fa-solid fa-fire"></i>
+                                ${escaparHTML(etiqueta)}
+                            </span>
+
+                            <h3>${escaparHTML(promo.Nombre)}</h3>
+
+                            <p>${escaparHTML(descripcion)}</p>
+
+                            <div class="promotion-price">
+                                S/ ${precio}
+                            </div>
+
+                            <a href="menu.html" class="promotion-button">
+                                <i class="fa-solid fa-utensils"></i>
+                                Ver carta y pedir
+                            </a>
+
+                        </div>
+
+                    `;
+
+
+                    const img = tarjeta.querySelector("img");
+
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = "img/hero.jpg";
+                    };
+
+
+                    contenedor.appendChild(tarjeta);
+
+                });
+
+
+            } catch (error) {
+
+                console.error("Error al cargar promociones:", error);
+
+                contenedor.innerHTML = `
+
+                    <p class="promotion-note">
+                        No pudimos cargar las promociones.
+                        Inténtalo nuevamente más tarde.
+                    </p>
+
+                `;
+
+            }
+
+        }
+
+
+        // OBTENER RUTA DE IMAGEN
+
+        function obtenerImagenPromocion(ruta) {
+
+            if (!ruta) {
+                return "img/hero.jpg";
+            }
+
+            if (/^https?:\/\//i.test(ruta)) {
+                return ruta;
+            }
+
+            if (/^(img|images)\//i.test(ruta)) {
+                return ruta;
+            }
+
+            return "http://localhost:3000/" + ruta.replace(/^\/+/, "");
+
+        }
+
+
+        // PROTEGER TEXTO HTML
+
+        function escaparHTML(valor) {
+
+            return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+
+            })[caracter]);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

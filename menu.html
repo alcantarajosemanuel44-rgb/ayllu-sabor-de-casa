@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestra Carta | AYLLU RESTAURANT</title>
+
+    <meta name="description"
+        content="Descubre la carta de AYLLU RESTAURANT: parrillas, mostritos, alitas, pastas y mucho más.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+
+    <!-- CHATBOT GLOBAL -->
+    <script src="js/chatbot-global.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         HEADER / NAVEGACIÓN
+    ======================================= -->
+
+    <header class="navbar">
+
+        <div class="container">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo/logo.png" alt="AYLLU RESTAURANT">
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html">Inicio</a>
+                    </li>
+
+                    <li>
+                        <a href="menu.html" class="active">Nuestra carta</a>
+                    </li>
+
+                    <li>
+                        <a href="promociones.html">Promociones</a>
+                    </li>
+
+                    <li>
+                        <a href="nosotros.html">Nosotros</a>
+                    </li>
+
+                    <li>
+                        <a href="contacto.html">Contacto</a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button
+                    class="cart-button"
+                    type="button"
+                    onclick="abrirCarrito()"
+                    aria-label="Abrir mi pedido">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <span>Mi pedido</span>
+
+                    <span id="cart-count">0</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         PORTADA DE CARTA
+    ======================================= -->
+
+    <section class="menu-hero">
+
+        <div class="container">
+
+            <span class="section-subtitle">
+                EL SABOR DE AYLLU
+            </span>
+
+            <h1>
+                Nuestra <span>carta</span>
+            </h1>
+
+            <p>
+                Descubre nuestros sabores, elige tus favoritos
+                y disfruta de una experiencia deliciosa.
+            </p>
+
+            <div class="menu-breadcrumb">
+
+                <a href="index.html">Inicio</a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <span>Nuestra carta</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         CATÁLOGO DE PRODUCTOS
+    ======================================= -->
+
+    <main class="section menu-section">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <span class="section-subtitle">
+                    DESCUBRE NUESTROS PLATOS
+                </span>
+
+                <h2 class="section-title">
+                    ¿Qué se te antoja hoy?
+                </h2>
+
+                <p class="section-description">
+                    Explora nuestras categorías y encuentra tu próximo favorito.
+                </p>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="menu-filters">
+
+                <button
+                    class="menu-filter active"
+                    type="button"
+                    data-filter="todos">
+
+                    Todos
+
+                </button>
+
+                <button
+                    class="menu-filter"
+                    type="button"
+                    data-filter="parrillas">
+
+                    <i class="fa-solid fa-fire"></i>
+                    Parrillas
+
+                </button>
+
+                <button
+                    class="menu-filter"
+                    type="button"
+                    data-filter="mostritos">
+
+                    <i class="fa-solid fa-drumstick-bite"></i>
+                    Mostritos
+
+                </button>
+
+                <button
+                    class="menu-filter"
+                    type="button"
+                    data-filter="alitas">
+
+                    <i class="fa-solid fa-utensils"></i>
+                    Alitas
+
+                </button>
+
+                <button
+                    class="menu-filter"
+                    type="button"
+                    data-filter="pastas">
+
+                    <i class="fa-solid fa-bowl-food"></i>
+                    Pastas
+
+                </button>
+
+                <button
+                    class="menu-filter"
+                    type="button"
+                    data-filter="guarniciones">
+
+                    Guarniciones
+
+                </button>
+
+                <button
+                    class="menu-filter"
+                    type="button"
+                    data-filter="bebidas">
+
+                    <i class="fa-solid fa-glass-water"></i>
+                    Bebidas
+
+                </button>
+
+            </div>
+
+
+            <!-- BUSCADOR -->
+
+            <div class="menu-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="productSearch"
+                    placeholder="Buscar un plato..."
+                    aria-label="Buscar productos">
+
+            </div>
+
+
+            <!-- PRODUCTOS DINÁMICOS -->
+
+            <div
+                class="products-grid menu-products"
+                id="menuProducts">
+
+                <div class="menu-empty">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <h3>Cargando nuestra carta</h3>
+
+                    <p>
+                        Estamos preparando nuestros productos para ti.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ======================================
+         INFORMACIÓN DEL PEDIDO
+    ======================================= -->
+
+    <section class="menu-information">
+
+        <div class="container menu-information-content">
+
+            <div>
+
+                <span class="section-subtitle">
+                    HAZ TU PEDIDO
+                </span>
+
+                <h2>
+                    Tu próximo plato favorito está aquí.
+                </h2>
+
+                <p>
+                    Selecciona tus productos y coordina tu entrega
+                    directamente con nuestro equipo.
+                </p>
+
+            </div>
+
+            <a
+                href="https://wa.me/51938411599"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Consultar por WhatsApp
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <img
+                        src="img/logo/logo.png"
+                        alt="AYLLU RESTAURANT"
+                        class="footer-logo">
+
+                    <p>
+                        Sabores que unen, momentos que perduran.
+                        Gracias por elegir AYLLU RESTAURANT.
+                    </p>
+
+                    <div class="social-links">
+
+                        <a
+                            href="https://wa.me/51938411599"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="WhatsApp">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/ayllu_sabor_de_casa/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <a
+                            href="https://www.tiktok.com/@ayllusabor0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="TikTok">
+
+                            <i class="fa-brands fa-tiktok"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Enlaces rápidos</h3>
+
+                    <div class="footer-links">
+
+                        <a href="index.html">Inicio</a>
+                        <a href="menu.html">Nuestra carta</a>
+                        <a href="promociones.html">Promociones</a>
+                        <a href="nosotros.html">Nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Contáctanos</h3>
+
+                    <div class="footer-links">
+
+                        <a href="https://wa.me/51938411599">
+                            938 411 599
+                        </a>
+
+                        <a href="https://www.instagram.com/ayllu_sabor_de_casa/">
+                            @ayllu_sabor_de_casa
+                        </a>
+
+                        <a href="https://www.tiktok.com/@ayllusabor0">
+                            @ayllusabor0
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 AYLLU RESTAURANT.
+                    Todos los derechos reservados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================
+         CARRITO
+    ======================================= -->
+
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <h2>
+                <i class="fa-solid fa-bag-shopping"></i>
+                Mi pedido
+            </h2>
+
+            <button
+                class="cart-close"
+                type="button"
+                onclick="cerrarCarrito()"
+                aria-label="Cerrar carrito">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cartItems"></div>
+
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <span>Total:</span>
+
+                <span id="cartTotal">S/ 0.00</span>
+
+            </div>
+
+            <button
+                class="cart-checkout"
+                type="button"
+                onclick="abrirFormularioPedido()">
+
+                <i class="fa-brands fa-whatsapp"></i>
+                Continuar pedido
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ======================================
+         FORMULARIO DE PEDIDO
+    ======================================= -->
+
+    <div class="checkout-overlay" id="checkoutOverlay">
+
+        <div class="checkout-box">
+
+            <div class="checkout-header">
+
+                <div>
+
+                    <span>AYLLU RESTAURANT</span>
+
+                    <h2>Completa tu pedido</h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    onclick="cerrarFormularioPedido()"
+                    aria-label="Cerrar formulario">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <form id="checkoutForm">
+
+                <label for="clienteNombre">
+                    Nombre completo
+                </label>
+
+                <input
+                    type="text"
+                    id="clienteNombre"
+                    placeholder="Escribe tu nombre"
+                    autocomplete="name"
+                    required>
+
+
+                <label for="clienteCelular">
+                    Número de celular
+                </label>
+
+                <input
+                    type="tel"
+                    id="clienteCelular"
+                    placeholder="Ejemplo: 987654321"
+                    pattern="[0-9]{9}"
+                    maxlength="9"
+                    autocomplete="tel"
+                    required>
+
+
+                <label for="tipoPedido">
+                    Tipo de pedido
+                </label>
+
+                <select id="tipoPedido" required>
+
+                    <option value="delivery">Delivery</option>
+
+                    <option value="recojo">Recojo en restaurante</option>
+
+                </select>
+
+
+                <div id="datosDelivery">
+
+                    <label for="clienteDireccion">
+                        Dirección de entrega
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clienteDireccion"
+                        placeholder="Tu dirección"
+                        autocomplete="street-address">
+
+
+                    <label for="clienteReferencia">
+                        Referencia
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clienteReferencia"
+                        placeholder="Ejemplo: cerca al parque">
+
+                </div>
+
+
+                <!-- MÉTODO DE PAGO -->
+
+                <label for="metodoPago">
+                    Método de pago
+                </label>
+
+                <select id="metodoPago" required>
+
+                    <option value="">Selecciona un método de pago</option>
+
+                    <option value="Efectivo">
+                        Efectivo
+                    </option>
+
+                    <option value="Yape">
+                        Yape
+                    </option>
+
+                    <option value="Transferencia">
+                        Transferencia bancaria
+                    </option>
+
+                </select>
+
+
+                <label for="clienteIndicaciones">
+                    Indicaciones adicionales (opcional)
+                </label>
+
+                <textarea
+                    id="clienteIndicaciones"
+                    rows="3"
+                    placeholder="Alguna indicación para tu pedido..."></textarea>
+
+
+                <div class="checkout-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Tu pedido será enviado por WhatsApp para coordinar
+                    la confirmación y la entrega con nuestro equipo.
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="checkout-submit">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Enviar pedido por WhatsApp
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         WHATSAPP FLOTANTE
+    ======================================= -->
+
+    <a
+        href="https://wa.me/51938411599"
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
